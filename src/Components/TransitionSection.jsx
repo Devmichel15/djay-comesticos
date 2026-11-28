@@ -252,7 +252,15 @@ const TransitionSection = () => {
       {/* Three.js Canvas */}
       <canvas 
         ref={canvasRef} 
-        className="absolute inset-0 w-full h-full"
+        className="absolute inset-0 z-0 w-full h-full pointer-events-none opacity-50"
+      />
+
+      <div
+        className="absolute inset-0 z-10 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(ellipse at center, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.55) 55%, transparent 100%)",
+        }}
       />
 
       {/* Gradient overlays */}

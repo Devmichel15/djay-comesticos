@@ -114,13 +114,13 @@ const Hero3D = () => {
 
       <div
         ref={textRef}
-        className="relative z-10 h-full flex flex-col justify-center items-center text-center px-4"
+        className="relative z-20 h-full flex flex-col justify-center items-center text-center px-4 pt-24 md:pt-32"
       >
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] border border-white/5 rounded-full pointer-events-none animate-pulse" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] border border-dashed border-white/10 rounded-full pointer-events-none" />
 
-        <span className="hero-text-reveal text-gold tracking-[0.8em] text-xs font-mono uppercase mb-8 border border-gold/30 px-4 py-1 rounded-full">
-          DJAY COSMÉTICOS
+        <span className="hero-text-reveal relative z-30 text-gold tracking-[0.8em] text-xs font-mono uppercase mb-8 border border-gold/30 px-4 py-1 rounded-full">
+          DJAY · COSMÉTICOS
         </span>
 
         <h1 className="hero-text-reveal font-heading text-6xl md:text-8xl lg:text-9xl text-white font-bold mb-6 tracking-tighter">
@@ -143,11 +143,11 @@ const Hero3D = () => {
         </button>
       </div>
 
-      <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center">
+      <div className="absolute bottom-6 right-4 md:bottom-10 md:right-10 z-20 flex flex-col items-center">
         <span className="text-white/50 text-[10px] tracking-widest uppercase mb-2 animate-pulse">
           Scroll
         </span>
-        <div className="w-[1px] h-12 bg-gradient-to-b from-gold to-transparent"></div>
+        <div className="w-[1px] h-8 md:h-12 bg-gradient-to-b from-gold to-transparent"></div>
       </div>
     </div>
   );
