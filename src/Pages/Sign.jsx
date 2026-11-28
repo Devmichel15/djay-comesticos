@@ -229,7 +229,7 @@ function Sign() {
           {/* Name - only for signup */}
           {mode === "signup" && (
             <div className="sign-input relative">
-              <div className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30">
+              <div className="absolute left-4 top-1/2 -translate-y-1/2 text-white/60">
                 <User className="w-4 h-4" />
               </div>
               <input
@@ -237,14 +237,14 @@ function Sign() {
                 placeholder="Seu nome"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full bg-white/5 border border-white/10 text-white placeholder-white/30 py-4 pl-12 pr-4 text-sm focus:border-gold/50 focus:outline-none transition-colors"
+                className="w-full bg-white/5 border border-white/10 text-white placeholder-white/60 py-4 pl-12 pr-4 text-sm focus:border-gold/50 focus:outline-none transition-colors"
               />
             </div>
           )}
 
           {/* Email */}
           <div className="sign-input relative">
-            <div className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30">
+            <div className="absolute left-4 top-1/2 -translate-y-1/2 text-white/60">
               <Mail className="w-4 h-4" />
             </div>
             <input
@@ -252,13 +252,13 @@ function Sign() {
               placeholder="Seu email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full bg-white/5 border border-white/10 text-white placeholder-white/30 py-4 pl-12 pr-4 text-sm focus:border-gold/50 focus:outline-none transition-colors"
+              className="w-full bg-white/5 border border-white/10 text-white placeholder-white/60 py-4 pl-12 pr-4 text-sm focus:border-gold/50 focus:outline-none transition-colors"
             />
           </div>
 
           {/* Password */}
           <div className="sign-input relative">
-            <div className="absolute left-4 top-1/2 -translate-y-1/2 text-white/30">
+            <div className="absolute left-4 top-1/2 -translate-y-1/2 text-white/60">
               <Lock className="w-4 h-4" />
             </div>
             <input
@@ -266,7 +266,7 @@ function Sign() {
               placeholder="Sua senha"
               value={pass}
               onChange={(e) => setPass(e.target.value)}
-              className="w-full bg-white/5 border border-white/10 text-white placeholder-white/30 py-4 pl-12 pr-4 text-sm focus:border-gold/50 focus:outline-none transition-colors"
+              className="w-full bg-white/5 border border-white/10 text-white placeholder-white/60 py-4 pl-12 pr-4 text-sm focus:border-gold/50 focus:outline-none transition-colors"
             />
           </div>
 
@@ -332,7 +332,7 @@ function Sign() {
         </p>
 
         {/* Footer text */}
-        <p className="text-center text-white/20 text-[10px] font-mono uppercase tracking-wider mt-10">
+        <p className="text-center text-white/60 text-xs font-mono uppercase tracking-wider mt-10">
           Ao continuar, você aceita nossos termos de uso
         </p>
       </div>

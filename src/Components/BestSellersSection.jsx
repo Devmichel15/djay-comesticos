@@ -20,7 +20,7 @@ const ProductCard = ({
     <div className="product-card group relative bg-neutral-900 border border-white/5 hover:border-gold/30 transition-all duration-500">
       {/* Badge de Desconto */}
       {product.discount > 0 && (
-        <div className="absolute top-4 left-4 z-10 bg-gold text-black text-[10px] font-bold px-2.5 py-1 tracking-wider">
+        <div className="absolute top-4 left-4 z-10 bg-gold text-black text-xs font-bold px-2.5 py-1 tracking-wider">
           -{product.discount}%
         </div>
       )}
@@ -52,7 +52,7 @@ const ProductCard = ({
       {/* Conteúdo */}
       <div className="p-5">
         {/* Categoria */}
-        <p className="text-[10px] uppercase text-gold/70 tracking-[0.2em] mb-2">
+        <p className="text-xs uppercase text-gold-light tracking-[0.2em] mb-2">
           {product.category}
         </p>
 
@@ -67,7 +67,7 @@ const ProductCard = ({
         {/* Preço */}
         <div className="flex items-center gap-3 mb-5">
           {product.oldPrice && (
-            <span className="text-xs text-white/30 line-through">
+            <span className="text-xs text-white/60 line-through">
               {product.oldPrice}
             </span>
           )}
@@ -217,7 +217,7 @@ const BestSellersSection = () => {
           className="mb-16 flex flex-col md:flex-row md:items-end md:justify-between gap-6"
         >
           <div>
-            <span className="bestseller-subtitle text-gold text-[11px] font-mono uppercase tracking-[0.3em] mb-4 block">
+            <span className="bestseller-subtitle text-gold-light text-xs font-mono uppercase tracking-[0.3em] mb-4 block">
               Mais Procurados
             </span>
             <h2 className="bestseller-title text-4xl md:text-5xl font-heading font-bold text-white tracking-tight">
@@ -243,7 +243,7 @@ const BestSellersSection = () => {
               Carregando produtos...
             </div>
           ) : products.length === 0 ? (
-            <div className="col-span-full text-center text-white/30 py-10">
+            <div className="col-span-full text-center text-white/60 py-10">
               Nenhum produto em destaque no momento.
             </div>
           ) : (

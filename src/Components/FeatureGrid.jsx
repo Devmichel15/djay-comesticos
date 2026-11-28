@@ -300,7 +300,7 @@ const FeatureGrid = () => {
             </h2>
             <div className="mt-4 flex items-center gap-4">
               <div className="w-16 h-px bg-gradient-to-r from-gold to-transparent" />
-              <span className="text-gold/50 text-xs font-mono uppercase tracking-widest">
+              <span className="text-gold-light text-xs font-mono uppercase tracking-widest">
                 Premium Collection
               </span>
             </div>
@@ -318,7 +318,7 @@ const FeatureGrid = () => {
             >
               <div className="absolute -inset-4 bg-gold/0 group-hover:bg-gold/5 rounded-3xl blur-xl transition-all duration-500 pointer-events-none" />
               <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20">
-                <span className="px-3 py-1 bg-black border border-gold/30 text-gold text-[10px] font-mono uppercase tracking-widest rounded-full">
+                <span className="px-3 py-1 bg-black border border-gold/30 text-gold-light text-xs font-mono uppercase tracking-widest rounded-full">
                   {product.category}
                 </span>
               </div>

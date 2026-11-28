@@ -277,7 +277,7 @@ const TransitionSection = () => {
         ref={textRef}
         className="absolute inset-0 flex flex-col items-center justify-center z-20 text-center px-4"
       >
-        <span className="transition-subtitle text-gold/60 text-xs font-mono uppercase tracking-[0.5em] mb-4">
+        <span className="transition-subtitle text-gold-light text-xs font-mono uppercase tracking-[0.5em] mb-4">
           Ciência & Beleza
         </span>
         
@@ -297,15 +297,15 @@ const TransitionSection = () => {
         <div className="stats-container flex flex-wrap justify-center gap-8 md:gap-16">
           <div className="stat-item text-center">
             <span className="block text-3xl md:text-4xl font-bold text-gold mb-1">98%</span>
-            <span className="text-neutral-500 text-xs font-mono uppercase tracking-wider">Satisfação</span>
+            <span className="text-neutral-400 text-xs font-mono uppercase tracking-wider">Satisfação</span>
           </div>
           <div className="stat-item text-center">
             <span className="block text-3xl md:text-4xl font-bold text-white mb-1">50+</span>
-            <span className="text-neutral-500 text-xs font-mono uppercase tracking-wider">Produtos</span>
+            <span className="text-neutral-400 text-xs font-mono uppercase tracking-wider">Produtos</span>
           </div>
           <div className="stat-item text-center">
             <span className="block text-3xl md:text-4xl font-bold text-gold mb-1">10K+</span>
-            <span className="text-neutral-500 text-xs font-mono uppercase tracking-wider">Clientes</span>
+            <span className="text-neutral-400 text-xs font-mono uppercase tracking-wider">Clientes</span>
           </div>
         </div>
       </div>

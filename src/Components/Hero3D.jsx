@@ -144,7 +144,7 @@ const Hero3D = () => {
       </div>
 
       <div className="absolute bottom-6 right-4 md:bottom-10 md:right-10 z-20 flex flex-col items-center">
-        <span className="text-white/50 text-[10px] tracking-widest uppercase mb-2 animate-pulse">
+        <span className="text-white/60 text-xs tracking-widest uppercase mb-2 animate-pulse">
           Scroll
         </span>
         <div className="w-[1px] h-8 md:h-12 bg-gradient-to-b from-gold to-transparent"></div>

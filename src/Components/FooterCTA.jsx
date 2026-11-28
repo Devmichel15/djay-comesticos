@@ -279,7 +279,7 @@ const FooterCTA = () => {
             </span>{" "}
             OF BEAUTY
           </h2>
-          <p className="footer-cta-subtitle text-neutral-500 max-w-xl text-sm font-mono mb-10 tracking-widest uppercase">
+          <p className="footer-cta-subtitle text-neutral-400 max-w-xl text-sm font-mono mb-10 tracking-widest uppercase">
             Junte-se ao clube exclusivo. Acesso antecipado à inovação.
           </p>
           <div className="footer-email-input flex w-full max-w-md border-b border-white/20 focus-within:border-gold transition-colors relative group">
@@ -287,9 +287,9 @@ const FooterCTA = () => {
             <input
               type="email"
               placeholder="SEU EMAIL"
-              className="flex-1 bg-transparent px-0 py-4 outline-none text-white placeholder-neutral-700 font-mono text-sm uppercase tracking-widest"
+              className="flex-1 min-w-0 bg-transparent px-0 py-4 outline-none text-white placeholder-neutral-400 font-mono text-sm uppercase tracking-widest"
             />
-            <button className="text-gold uppercase text-xs font-bold tracking-[0.2em] hover:text-white transition-colors duration-300 relative overflow-hidden group/btn">
+            <button className="shrink-0 text-gold uppercase text-xs font-bold tracking-[0.2em] hover:text-white transition-colors duration-300 relative overflow-hidden group/btn">
               <span className="relative z-10">Inscrever</span>
               <span className="absolute inset-0 bg-gold/20 translate-y-full group-hover/btn:translate-y-0 transition-transform duration-300" />
             </button>
@@ -302,7 +302,7 @@ const FooterCTA = () => {
               DJAY<span className="text-gold">.</span>
               <span className="absolute -bottom-1 left-0 w-0 h-px bg-gold group-hover:w-full transition-all duration-300" />
             </h3>
-            <p className="text-neutral-500 font-mono text-xs leading-relaxed uppercase tracking-wide">
+            <p className="text-neutral-400 font-mono text-xs leading-relaxed uppercase tracking-wide">
               Luanda, Angola
               <br />
               Est. 2026
@@ -386,7 +386,7 @@ const FooterCTA = () => {
           </div>
         </div>
 
-        <div className="footer-bottom flex flex-col md:flex-row justify-between items-center text-neutral-700 text-[10px] font-mono uppercase tracking-widest border-t border-white/5 pt-8">
+        <div className="footer-bottom flex flex-col md:flex-row justify-between items-center text-neutral-400 text-xs font-mono uppercase tracking-widest border-t border-white/5 pt-8">
           <p className="flex items-center gap-2">
             <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
             © 2026 Djay Cosméticos. All Systems Operational.

@@ -207,7 +207,7 @@ const PremiumNavbar = () => {
                 <motion.span
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
-                  className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-gold text-black text-[10px] flex items-center justify-center font-bold"
+                  className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-gold text-black text-xs flex items-center justify-center font-bold"
                 >
                   {cartCount}
                 </motion.span>
