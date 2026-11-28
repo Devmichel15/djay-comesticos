@@ -5,6 +5,7 @@ import { ShoppingBag, Search, X, User } from "lucide-react";
 import { useCart } from "../context/CartContext";
 import { useAuth } from "../context/AuthContext";
 import { searchProducts } from "../utils/searchUtils";
+import { DELIVERY_ENABLED, localizeCategory } from "../config/store";
 
 const PremiumNavbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -46,7 +47,9 @@ const PremiumNavbar = () => {
     <>
       {/* Top Info Bar */}
       <div className="hidden md:block fixed top-0 w-full z-50 bg-black text-white text-xs text-center py-2 tracking-wide font-medium">
-        Envio e Devoluções gratuitos — Entrega em 24h em Luanda
+        {DELIVERY_ENABLED
+          ? "Envio e Devoluções gratuitos — Entrega em 24h em Luanda"
+          : "Cosmética de alta precisão em Luanda"}
       </div>
 
       <motion.header
@@ -140,7 +143,7 @@ const PremiumNavbar = () => {
                                 {product.nome}
                               </p>
                               <p className="text-xs text-gray-500">
-                                {product.categoria}
+                                 {localizeCategory(product.categoria)}
                               </p>
                             </div>
                           </div>
@@ -273,7 +276,7 @@ const PremiumNavbar = () => {
                               {product.nome}
                             </p>
                             <p className="text-xs text-gray-500">
-                              {product.categoria}
+                              {localizeCategory(product.categoria)}
                             </p>
                           </div>
                         </div>

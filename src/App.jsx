@@ -8,12 +8,14 @@ import CartDrawer from "./Components/CartDrawer";
 import PrivateRoute from "./routes/PrivateRoute";
 import AdminPanel from "./Components/AdminPanel";
 import Products from "./Pages/Products";
+import WhatsAppButton from "./Components/WhatsAppButton";
 
 function App() {
   return (
     <AuthProvider>
       <CartProvider>
         <CartDrawer />
+        <WhatsAppButton />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Sign />} />

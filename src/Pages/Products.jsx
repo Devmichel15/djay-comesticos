@@ -6,6 +6,7 @@ import PremiumNavbar from "../Components/PremiumNavbar";
 import { ShoppingCart } from "lucide-react";
 import { useCart } from "../context/CartContext";
 import { formatPrice } from "../utils/formatPrice";
+import { localizeCategory } from "../config/store";
 
 const Products = () => {
   const { products, fetchAllProducts, loading, error } = useAppwrite();
@@ -34,11 +35,11 @@ const Products = () => {
           className="text-center mb-16"
         >
           <h1 className="text-4xl md:text-5xl font-heading font-bold mb-4">
-            Nossa <span className="text-gold">Coleção</span>
+            A Nossa <span className="text-gold">Coleção</span>
           </h1>
           <p className="text-white/60 max-w-2xl mx-auto font-sans text-lg">
-            Explore nossa linha exclusiva de cosméticos premium, desenvolvida
-            para realçar sua beleza natural.
+            Explore a nossa linha exclusiva de cosméticos premium, desenvolvida
+            para realçar a sua beleza natural.
           </p>
         </motion.div>
 
@@ -54,7 +55,7 @@ const Products = () => {
                   : "bg-white/5 text-white/60 hover:bg-white/10 hover:text-white"
               }`}
             >
-              {cat}
+              {localizeCategory(cat)}
             </button>
           ))}
         </div>
@@ -108,7 +109,7 @@ const Products = () => {
 
                 <div className="mt-4">
                   <p className="text-white/50 text-xs font-mono mb-1">
-                    {product.category}
+                    {localizeCategory(product.category)}
                   </p>
                   <Link to={`/produto/${product.id}`}>
                     <h3 className="text-lg font-bold text-white group-hover:text-gold transition-colors line-clamp-1">

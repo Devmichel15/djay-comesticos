@@ -3,6 +3,11 @@ import * as THREE from "three";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Instagram, Facebook, Twitter } from "lucide-react";
+import {
+  DELIVERY_ENABLED,
+  localizeCategory,
+  WHATSAPP_URL,
+} from "../config/store";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -340,7 +345,12 @@ const FooterCTA = () => {
               <span className="absolute -bottom-2 left-0 w-8 h-px bg-gold/50" />
             </h4>
             <ul className="space-y-4 text-neutral-400 text-xs font-mono uppercase tracking-wide">
-              {["Rosto [Base]", "Olhos [Sombra]", "Lábios [Batom]", "Pele [Tech]"].map((item, i) => (
+              {[
+                `${localizeCategory("Face")} [Base]`,
+                `${localizeCategory("Olhos")} [Sombra]`,
+                `${localizeCategory("Lábios")} [Batom]`,
+                `${localizeCategory("Pele")} [Tech]`,
+              ].map((item, i) => (
                 <li key={i}>
                   <a href="#" className="footer-link hover:text-white transition-colors relative inline-block group">
                     <span className="relative z-10">{item}</span>
@@ -357,7 +367,11 @@ const FooterCTA = () => {
               <span className="absolute -bottom-2 left-0 w-8 h-px bg-gold/50" />
             </h4>
             <ul className="space-y-4 text-neutral-400 text-xs font-mono uppercase tracking-wide">
-              {["Sobre Nós", "Envios", "FAQ"].map((item, i) => (
+              {[
+                "Sobre Nós",
+                ...(DELIVERY_ENABLED ? ["Envios"] : []),
+                "FAQ",
+              ].map((item, i) => (
                 <li key={i}>
                   <a href="#" className="footer-link hover:text-white transition-colors relative inline-block group">
                     <span className="relative z-10">{item}</span>
@@ -380,7 +394,18 @@ const FooterCTA = () => {
               </li>
               <li className="flex items-center space-x-3 group">
                 <span className="w-2 h-2 bg-gold/50 rounded-full group-hover:bg-gold transition-colors" />
-                <span className="group-hover:text-white transition-colors">contato@djay.ao</span>
+                <span className="group-hover:text-white transition-colors">contacto@djay.ao</span>
+              </li>
+              <li className="flex items-center space-x-3 group">
+                <span className="w-2 h-2 bg-gold/50 rounded-full group-hover:bg-gold transition-colors" />
+                <a
+                  href={WHATSAPP_URL}
+                  target={WHATSAPP_URL === "#" ? undefined : "_blank"}
+                  rel={WHATSAPP_URL === "#" ? undefined : "noopener noreferrer"}
+                  className="group-hover:text-white transition-colors"
+                >
+                  Falar no WhatsApp
+                </a>
               </li>
             </ul>
           </div>

@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useCart } from "../context/CartContext";
 import { useAppwrite } from "../hooks/useAppwrite";
 import { formatPrice } from "../utils/formatPrice";
+import { localizeCategory } from "../config/store";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -54,7 +55,7 @@ const ProductCard = ({
       <div className="p-5">
         {/* Categoria */}
         <p className="text-xs uppercase text-gold-light tracking-[0.2em] mb-2">
-          {product.category}
+          {localizeCategory(product.category)}
         </p>
 
         {/* Nome */}

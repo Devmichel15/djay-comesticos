@@ -6,6 +6,11 @@ import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { formatPrice } from "../utils/formatPrice";
+import {
+  buildWhatsAppUrl,
+  localizeCategory,
+  WHATSAPP_CONFIGURED,
+} from "../config/store";
 
 const CartDrawer = () => {
   const {
@@ -37,10 +42,8 @@ const CartDrawer = () => {
       return;
     }
 
-    // Format WhatsApp Message
-    const whatsappNumber = import.meta.env.VITE_WHATSAPP_NUMBER;
-    if (!whatsappNumber) {
-      toast.error("WhatsApp number not configured");
+    if (!WHATSAPP_CONFIGURED) {
+      toast.error("Número de WhatsApp por confirmar.");
       return;
     }
     const userName = user.displayName || user.name || "Cliente";
@@ -60,8 +63,7 @@ const CartDrawer = () => {
     message += `\n\n------------------------------\n`;
     message += `Aguardo a confirmação do pedido.`;
 
-    const encodedMessage = encodeURIComponent(message);
-    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+    const whatsappUrl = buildWhatsAppUrl(message);
 
     setIsCartOpen(false);
     toast.success("Redirecionando para o WhatsApp...");
@@ -168,7 +170,7 @@ const CartDrawer = () => {
                           </button>
                         </div>
                         <p className="text-xs text-gray-500 mt-1">
-                          {item.categoria || item.category}
+                          {localizeCategory(item.categoria || item.category)}
                         </p>
                       </div>
 

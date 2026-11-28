@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { formatPrice } from "../utils/formatPrice";
+import { localizeCategory } from "../config/store";
 
 export default function AdminPanel() {
   const {
@@ -279,7 +280,7 @@ export default function AdminPanel() {
                     return (
                       <div key={cat}>
                         <div className="flex justify-between text-sm mb-2">
-                          <span className="text-white/70">{cat}</span>
+                          <span className="text-white/70">{localizeCategory(cat)}</span>
                           <span className="text-gold font-mono">{count}</span>
                         </div>
                         <div className="w-full bg-white/5 rounded-full h-2 overflow-hidden">
@@ -396,7 +397,7 @@ export default function AdminPanel() {
                     <h4 className="text-white font-bold mb-1 line-clamp-1">
                       {p.name}
                     </h4>
-                    <p className="text-white/50 text-xs mb-3">{p.category}</p>
+                    <p className="text-white/50 text-xs mb-3">{localizeCategory(p.category)}</p>
                     <div className="flex items-center justify-between">
                       <span className="text-gold font-bold">{formatPrice(p.price)}</span>
                       <span
@@ -513,8 +514,8 @@ export default function AdminPanel() {
                     <option value="Maquiagem" className="bg-neutral-900">
                       Maquiagem
                     </option>
-                    <option value="Skincare" className="bg-neutral-900">
-                      Skincare
+                    <option value="Película" className="bg-neutral-900">
+                      Película
                     </option>
                     <option value="Cabelo" className="bg-neutral-900">
                       Cabelo
