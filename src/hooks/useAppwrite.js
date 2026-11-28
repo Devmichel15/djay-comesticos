@@ -84,8 +84,8 @@ export const useAppwrite = () => {
       const mapped = response.documents.map((doc) => ({
         ...doc,
         id: doc.$id,
-        // Prefer saved imageUrl, fallback to generating from ID if missing
-        imageUrl: doc.imageUrl || getProductImageUrl(doc.imageId),
+        imageUrl: doc.imageUrl || doc.image_url || getProductImageUrl(doc.imageId),
+        image: doc.image_url || doc.imageUrl || getProductImageUrl(doc.imageId),
       }));
       setProducts(mapped);
       return mapped;
