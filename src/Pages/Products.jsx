@@ -68,6 +68,11 @@ const Products = () => {
           <p className="text-red-400 text-center">{error}</p>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {filteredProducts.length === 0 && (
+              <p className="col-span-full text-center text-white/60 py-10">
+                Nenhum produto encontrado para esta categoria.
+              </p>
+            )}
             {filteredProducts.map((product, index) => (
               <motion.div
                 key={product.id}
@@ -85,7 +90,7 @@ const Products = () => {
                     {(product.image_url || product.imageUrl) && (
                       <img
                         src={product.image_url || product.imageUrl}
-                        alt={product.name}
+                        alt={product.alt ?? product.name}
                         className="w-full h-full object-contain"
                       />
                     )}

@@ -22,6 +22,7 @@ const FooterCTA = () => {
     if (!canvasRef.current) return;
 
     const scene = new THREE.Scene();
+    const isMobile = window.innerWidth < 768;
     const camera = new THREE.PerspectiveCamera(75, window.innerWidth / 400, 0.1, 1000);
     const renderer = new THREE.WebGLRenderer({ 
       canvas: canvasRef.current, 
@@ -30,11 +31,11 @@ const FooterCTA = () => {
     });
 
     renderer.setSize(window.innerWidth, 400);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.5 : 2));
 
     // Create floating particles
     const particlesGeometry = new THREE.BufferGeometry();
-    const particleCount = 150;
+    const particleCount = isMobile ? 60 : 150;
     const posArray = new Float32Array(particleCount * 3);
 
     for (let i = 0; i < particleCount * 3; i++) {
@@ -84,10 +85,20 @@ const FooterCTA = () => {
 
     window.addEventListener('mousemove', handleMouseMove);
 
+    let isVisible = true;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+      },
+      { threshold: 0.01 },
+    );
+    if (footerRef.current) observer.observe(footerRef.current);
+
     let animationId;
     const animate = () => {
       animationId = requestAnimationFrame(animate);
-      
+      if (!isVisible || document.hidden) return;
+
       particlesMesh.rotation.y += 0.001;
       particlesMesh.rotation.x += 0.0005;
       
@@ -106,14 +117,17 @@ const FooterCTA = () => {
 
     // Handle resize
     const handleResize = () => {
+      const mobile = window.innerWidth < 768;
       camera.aspect = window.innerWidth / 400;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, 400);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, mobile ? 1.5 : 2));
     };
     window.addEventListener('resize', handleResize);
 
     return () => {
       cancelAnimationFrame(animationId);
+      observer.disconnect();
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('resize', handleResize);
       particlesGeometry.dispose();

@@ -15,30 +15,18 @@ const FeatureGrid = () => {
   const titleRef = useRef(null);
   const { fetchAllProducts } = useAppwrite();
   const [featuredProducts, setFeaturedProducts] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     const loadFeatured = async () => {
-      const all = await fetchAllProducts();
-      // Group by category and pick one from each, or just pick first 4 prominent ones
-      // For simplicity/visuals, let's pick 4 diverse items
-      if (all && all.length > 0) {
-        // Unique categories
-        const categories = [...new Set(all.map((p) => p.category))];
-        const selected = [];
-        categories.slice(0, 4).forEach((cat) => {
-          const prod = all.find((p) => p.category === cat);
-          if (prod) selected.push(prod);
-        });
-
-        // If not enough categories, just fill with others
-        if (selected.length < 4) {
-          const remaining = all
-            .filter((p) => !selected.includes(p))
-            .slice(0, 4 - selected.length);
-          selected.push(...remaining);
+      try {
+        const all = await fetchAllProducts();
+        if (all && all.length > 0) {
+          const selected = all.slice(0, 4);
+          setFeaturedProducts(selected);
         }
-
-        setFeaturedProducts(selected);
+      } finally {
+        setIsLoading(false);
       }
     };
     loadFeatured();
@@ -49,6 +37,7 @@ const FeatureGrid = () => {
     if (!canvasRef.current) return;
 
     const scene = new THREE.Scene();
+    const isMobile = window.innerWidth < 768;
     const camera = new THREE.PerspectiveCamera(
       75,
       window.innerWidth / 600,
@@ -62,7 +51,7 @@ const FeatureGrid = () => {
     });
 
     renderer.setSize(window.innerWidth, 600);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.5 : 2));
 
     // Create floating geometric shapes
     const shapes = [];
@@ -79,7 +68,7 @@ const FeatureGrid = () => {
       opacity: 0.3,
     });
 
-    for (let i = 0; i < 20; i++) {
+    for (let i = 0; i < (isMobile ? 8 : 20); i++) {
       const geometry =
         geometries[Math.floor(Math.random() * geometries.length)];
       const mesh = new THREE.Mesh(geometry, material.clone());
@@ -108,8 +97,8 @@ const FeatureGrid = () => {
 
     // Add connecting lines
     const lineGeometry = new THREE.BufferGeometry();
-    const linePositions = new Float32Array(60);
-    for (let i = 0; i < 60; i++) {
+    const linePositions = new Float32Array(isMobile ? 24 : 60);
+    for (let i = 0; i < linePositions.length; i++) {
       linePositions[i] = (Math.random() - 0.5) * 15;
     }
     lineGeometry.setAttribute(
@@ -126,10 +115,20 @@ const FeatureGrid = () => {
 
     camera.position.z = 8;
 
+    let isVisible = true;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+      },
+      { threshold: 0.01 },
+    );
+    if (containerRef.current) observer.observe(containerRef.current);
+
     let time = 0;
     let animationId;
     const animate = () => {
       animationId = requestAnimationFrame(animate);
+      if (!isVisible || document.hidden) return;
       time += 0.01;
 
       shapes.forEach((shape) => {
@@ -159,14 +158,17 @@ const FeatureGrid = () => {
     });
 
     const handleResize = () => {
+      const mobile = window.innerWidth < 768;
       camera.aspect = window.innerWidth / 600;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, 600);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, mobile ? 1.5 : 2));
     };
     window.addEventListener("resize", handleResize);
 
     return () => {
       window.removeEventListener("resize", handleResize);
+      observer.disconnect();
       cancelAnimationFrame(animationId);
       shapes.forEach((shape) => shape.geometry.dispose());
       geometries.forEach((geo) => geo.dispose());
@@ -309,7 +311,18 @@ const FeatureGrid = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-          {featuredProducts.map((product, index) => (
+          {isLoading && (
+            <p className="col-span-full text-center text-white/60 py-10">
+              A carregar a coleção...
+            </p>
+          )}
+          {!isLoading && featuredProducts.length === 0 && (
+            <p className="col-span-full text-center text-white/60 py-10">
+              Nenhum produto em destaque no momento.
+            </p>
+          )}
+          {!isLoading &&
+            featuredProducts.map((product, index) => (
             <div
               key={product.id || index}
               className="feature-card relative flex flex-col items-center justify-between group cursor-pointer"
@@ -376,7 +389,7 @@ const FeatureGrid = () => {
                 </svg>
                 <img
                   src={product.image_url || product.imageUrl}
-                  alt={product.name}
+                  alt={product.alt ?? product.name}
                   className="product-img relative z-10 w-48 h-48 object-contain drop-shadow-2xl transition-transform duration-500 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-full" />
@@ -388,12 +401,12 @@ const FeatureGrid = () => {
               </h3>
 
               <button
-                onClick={() => navigate(`/produto/${product.id}`)}
+                onClick={() => navigate("/produtos")}
                 className="feature-btn mt-6 px-8 py-3 bg-transparent border border-white/20 text-white text-xs tracking-widest uppercase relative overflow-hidden group/btn hover:border-gold transition-colors duration-300"
               >
                 <span className="btn-shine absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full" />
                 <span className="relative z-10 group-hover/btn:text-gold transition-colors">
-                  Comprar já
+                  Ver Coleção
                 </span>
               </button>
             </div>

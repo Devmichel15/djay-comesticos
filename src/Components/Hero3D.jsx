@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { useNavigate } from "react-router-dom";
 import * as THREE from "three";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -8,6 +9,7 @@ gsap.registerPlugin(ScrollTrigger);
 const Hero3D = () => {
   const mountRef = useRef(null);
   const textRef = useRef(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const scene = new THREE.Scene();
@@ -18,9 +20,10 @@ const Hero3D = () => {
       1000
     );
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+    const isMobile = window.innerWidth < 768;
 
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.5 : 2));
     if (mountRef.current) {
       mountRef.current.appendChild(renderer.domElement);
     }
@@ -53,9 +56,19 @@ const Hero3D = () => {
 
     camera.position.z = 6;
 
+    let isVisible = true;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+      },
+      { threshold: 0.01 },
+    );
+    if (mountRef.current) observer.observe(mountRef.current);
+
     let animationId;
     const animate = () => {
       animationId = requestAnimationFrame(animate);
+      if (!isVisible || document.hidden) return;
       sphere.rotation.y += 0.002;
       sphere.rotation.x += 0.001;
       renderer.render(scene, camera);
@@ -73,14 +86,17 @@ const Hero3D = () => {
     });
 
     const handleResize = () => {
+      const mobile = window.innerWidth < 768;
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, mobile ? 1.5 : 2));
     };
     window.addEventListener("resize", handleResize);
 
     return () => {
       cancelAnimationFrame(animationId);
+      observer.disconnect();
       window.removeEventListener("resize", handleResize);
       if (mountRef.current) {
         mountRef.current.removeChild(renderer.domElement);
@@ -135,10 +151,13 @@ const Hero3D = () => {
           elegância.
         </p>
 
-        <button className="hero-text-reveal group relative px-10 py-4 bg-transparent overflow-hidden border border-white/20 hover:border-gold transition-colors duration-300">
+        <button
+          onClick={() => navigate("/produtos")}
+          className="hero-text-reveal group relative px-10 py-4 bg-transparent overflow-hidden border border-white/20 hover:border-gold transition-colors duration-300"
+        >
           <div className="absolute inset-0 w-0 bg-gold/10 transition-all duration-[250ms] ease-out group-hover:w-full"></div>
           <span className="relative text-white group-hover:text-gold tracking-[0.3em] uppercase text-xs font-bold transition-colors">
-            Comprar Agora
+            Ver Coleção
           </span>
         </button>
       </div>

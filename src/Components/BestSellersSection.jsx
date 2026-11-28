@@ -7,6 +7,7 @@ import { useCart } from "../context/CartContext";
 import { useAppwrite } from "../hooks/useAppwrite";
 import { formatPrice } from "../utils/formatPrice";
 import { localizeCategory } from "../config/store";
+import { toast } from "react-toastify";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -30,7 +31,11 @@ const ProductCard = ({
       {/* Favorito */}
       <button
         onClick={() => onToggleWishlist(product.id)}
-        className="absolute top-4 right-4 z-10 p-2 text-white/40 hover:text-red-400 transition-colors"
+        aria-label={
+          isWishlisted ? "Remover dos favoritos" : "Adicionar aos favoritos"
+        }
+        title={isWishlisted ? "Remover dos favoritos" : "Adicionar aos favoritos"}
+        className="absolute top-4 right-4 z-10 p-2 text-white/60 hover:text-red-400 transition-colors"
       >
         <Heart
           className={`w-4 h-4 ${
@@ -46,7 +51,7 @@ const ProductCard = ({
       >
         <img
           src={product.imageUrl || product.img} // Fallback for legacy naming
-          alt={product.name}
+          alt={product.alt ?? product.name}
           className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105"
         />
       </div>
@@ -183,11 +188,13 @@ const BestSellersSection = () => {
   }, [products]);
 
   const toggleWishlist = (productId) => {
-    setWishlist((prev) =>
-      prev.includes(productId)
-        ? prev.filter((id) => id !== productId)
-        : [...prev, productId],
+    const isSaved = wishlist.includes(productId);
+    setWishlist(
+      isSaved
+        ? wishlist.filter((id) => id !== productId)
+        : [...wishlist, productId],
     );
+    toast.info(isSaved ? "Removido dos favoritos." : "Adicionado aos favoritos.");
   };
 
   const handleAddToCart = (product) => {

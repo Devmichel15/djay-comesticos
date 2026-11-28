@@ -15,6 +15,7 @@ const TransitionSection = () => {
     if (!canvasRef.current) return;
 
     const scene = new THREE.Scene();
+    const isMobile = window.innerWidth < 768;
     const camera = new THREE.PerspectiveCamera(75, window.innerWidth / 500, 0.1, 1000);
     const renderer = new THREE.WebGLRenderer({ 
       canvas: canvasRef.current, 
@@ -23,7 +24,7 @@ const TransitionSection = () => {
     });
 
     renderer.setSize(window.innerWidth, 500);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.5 : 2));
 
     // Create DNA helix structure
     const helixGroup = new THREE.Group();
@@ -40,7 +41,7 @@ const TransitionSection = () => {
     });
 
     // Create helix points
-    const helixPoints = 100;
+    const helixPoints = isMobile ? 50 : 100;
     const helixRadius = 2;
     const helixHeight = 12;
 
@@ -86,7 +87,7 @@ const TransitionSection = () => {
 
     // Add floating particles
     const particleGeometry = new THREE.BufferGeometry();
-    const particleCount = 200;
+    const particleCount = isMobile ? 80 : 200;
     const positions = new Float32Array(particleCount * 3);
 
     for (let i = 0; i < particleCount * 3; i += 3) {
@@ -108,10 +109,20 @@ const TransitionSection = () => {
 
     camera.position.z = 8;
 
+    let isVisible = true;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+      },
+      { threshold: 0.01 },
+    );
+    if (sectionRef.current) observer.observe(sectionRef.current);
+
     let time = 0;
     let animationId;
     const animate = () => {
       animationId = requestAnimationFrame(animate);
+      if (!isVisible || document.hidden) return;
       time += 0.005;
 
       helixGroup.rotation.y += 0.003;
@@ -152,14 +163,17 @@ const TransitionSection = () => {
     });
 
     const handleResize = () => {
+      const mobile = window.innerWidth < 768;
       camera.aspect = window.innerWidth / 500;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, 500);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, mobile ? 1.5 : 2));
     };
     window.addEventListener('resize', handleResize);
 
     return () => {
       cancelAnimationFrame(animationId);
+      observer.disconnect();
       window.removeEventListener('resize', handleResize);
       sphereGeometry.dispose();
       goldMaterial.dispose();
