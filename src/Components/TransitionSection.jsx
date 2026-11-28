@@ -284,13 +284,13 @@ const TransitionSection = () => {
         <h2 className="transition-title font-heading text-4xl md:text-6xl lg:text-7xl font-bold text-white tracking-tighter mb-6">
           A{" "}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold via-white to-gold italic">
-            Fórmula
+            Sua Fórmula
           </span>{" "}
           Perfeita
         </h2>
 
         <p className="transition-subtitle max-w-xl text-neutral-400 text-sm md:text-base font-light leading-relaxed mb-12">
-          Combinamos tecnologia de ponta com ingredientes naturais para criar produtos que transformam a sua rotina de beleza.
+          Conheça a tecnologia por trás do seu cosmético.
         </p>
 
         {/* Stats */}
@@ -301,11 +301,11 @@ const TransitionSection = () => {
           </div>
           <div className="stat-item text-center">
             <span className="block text-3xl md:text-4xl font-bold text-white mb-1">50+</span>
-            <span className="text-neutral-400 text-xs font-mono uppercase tracking-wider">Produtos</span>
+            <span className="text-neutral-400 text-xs font-mono uppercase tracking-wider">Os Seus Produtos</span>
           </div>
           <div className="stat-item text-center">
             <span className="block text-3xl md:text-4xl font-bold text-gold mb-1">10K+</span>
-            <span className="text-neutral-400 text-xs font-mono uppercase tracking-wider">Clientes</span>
+            <span className="text-neutral-400 text-xs font-mono uppercase tracking-wider">Os Seus Clientes</span>
           </div>
         </div>
       </div>

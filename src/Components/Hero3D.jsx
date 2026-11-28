@@ -131,8 +131,8 @@ const Hero3D = () => {
         </h1>
 
         <p className="hero-text-reveal max-w-lg text-neutral-400 text-sm md:text-base font-light mb-12 leading-relaxed tracking-wide">
-          Maquilhagem, cuidados pessoais, fixadores e águas tónicas — tudo o que a
-          sua beleza precisa, num só lugar.
+          Realce a sua beleza com produtos que unem inovação, precisão e
+          elegância.
         </p>
 
         <button className="hero-text-reveal group relative px-10 py-4 bg-transparent overflow-hidden border border-white/20 hover:border-gold transition-colors duration-300">

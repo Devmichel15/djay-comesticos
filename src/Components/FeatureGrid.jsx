@@ -301,7 +301,7 @@ const FeatureGrid = () => {
             <div className="mt-4 flex items-center gap-4">
               <div className="w-16 h-px bg-gradient-to-r from-gold to-transparent" />
               <span className="text-gold-light text-xs font-mono uppercase tracking-widest">
-                Premium Collection
+                Coleção Premium
               </span>
             </div>
           </div>

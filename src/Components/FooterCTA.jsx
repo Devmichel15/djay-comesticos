@@ -286,7 +286,7 @@ const FooterCTA = () => {
             <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-gold via-white to-gold scale-x-0 group-focus-within:scale-x-100 transition-transform duration-500" />
             <input
               type="email"
-              placeholder="SEU EMAIL"
+              placeholder="O seu email"
               className="flex-1 min-w-0 bg-transparent px-0 py-4 outline-none text-white placeholder-neutral-400 font-mono text-sm uppercase tracking-widest"
             />
             <button className="shrink-0 text-gold uppercase text-xs font-bold tracking-[0.2em] hover:text-white transition-colors duration-300 relative overflow-hidden group/btn">
@@ -340,7 +340,7 @@ const FooterCTA = () => {
               <span className="absolute -bottom-2 left-0 w-8 h-px bg-gold/50" />
             </h4>
             <ul className="space-y-4 text-neutral-400 text-xs font-mono uppercase tracking-wide">
-              {["Face [Base]", "Eyes [Sombra]", "Lips [Batom]", "Skin [Tech]"].map((item, i) => (
+              {["Rosto [Base]", "Olhos [Sombra]", "Lábios [Batom]", "Pele [Tech]"].map((item, i) => (
                 <li key={i}>
                   <a href="#" className="footer-link hover:text-white transition-colors relative inline-block group">
                     <span className="relative z-10">{item}</span>
@@ -353,7 +353,7 @@ const FooterCTA = () => {
 
           <div className="footer-col">
             <h4 className="text-gold font-mono text-xs font-bold uppercase tracking-widest mb-8 relative inline-block">
-              Info
+              Informação
               <span className="absolute -bottom-2 left-0 w-8 h-px bg-gold/50" />
             </h4>
             <ul className="space-y-4 text-neutral-400 text-xs font-mono uppercase tracking-wide">
@@ -370,7 +370,7 @@ const FooterCTA = () => {
 
           <div className="footer-col">
             <h4 className="text-gold font-mono text-xs font-bold uppercase tracking-widest mb-8 relative inline-block">
-              Contato
+              Contacto
               <span className="absolute -bottom-2 left-0 w-8 h-px bg-gold/50" />
             </h4>
             <ul className="space-y-4 text-neutral-400 text-xs font-mono uppercase tracking-wide">
@@ -389,15 +389,15 @@ const FooterCTA = () => {
         <div className="footer-bottom flex flex-col md:flex-row justify-between items-center text-neutral-400 text-xs font-mono uppercase tracking-widest border-t border-white/5 pt-8">
           <p className="flex items-center gap-2">
             <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-            © 2026 Djay Cosméticos. All Systems Operational.
+            © 2026 Djay Cosméticos. Todos os sistemas operacionais.
           </p>
           <div className="flex space-x-6 mt-4 md:mt-0">
             <a href="#" className="hover:text-white transition-colors relative group">
-              Privacy Protocol
+              Privacidade
               <span className="absolute -bottom-1 left-0 w-0 h-px bg-gold group-hover:w-full transition-all duration-300" />
             </a>
             <a href="#" className="hover:text-white transition-colors relative group">
-              Terms of Use
+              Termos de Uso
               <span className="absolute -bottom-1 left-0 w-0 h-px bg-gold group-hover:w-full transition-all duration-300" />
             </a>
           </div>

@@ -234,7 +234,7 @@ function Sign() {
               </div>
               <input
                 type="text"
-                placeholder="Seu nome"
+                placeholder="O seu nome"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 className="w-full bg-white/5 border border-white/10 text-white placeholder-white/60 py-4 pl-12 pr-4 text-sm focus:border-gold/50 focus:outline-none transition-colors"
@@ -249,7 +249,7 @@ function Sign() {
             </div>
             <input
               type="email"
-              placeholder="Seu email"
+              placeholder="O seu email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="w-full bg-white/5 border border-white/10 text-white placeholder-white/60 py-4 pl-12 pr-4 text-sm focus:border-gold/50 focus:outline-none transition-colors"
@@ -263,7 +263,7 @@ function Sign() {
             </div>
             <input
               type="password"
-              placeholder="Sua senha"
+              placeholder="A sua senha"
               value={pass}
               onChange={(e) => setPass(e.target.value)}
               className="w-full bg-white/5 border border-white/10 text-white placeholder-white/60 py-4 pl-12 pr-4 text-sm focus:border-gold/50 focus:outline-none transition-colors"

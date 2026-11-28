@@ -102,7 +102,7 @@ const CartDrawer = () => {
                   <ShoppingBag className="w-5 h-5 text-black" />
                 </div>
                 <h2 className="text-xl font-bold text-black font-heading">
-                  Seu Carrinho
+                  O Seu Carrinho
                 </h2>
               </div>
               <button

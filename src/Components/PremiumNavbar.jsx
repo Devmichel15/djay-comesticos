@@ -82,7 +82,7 @@ const PremiumNavbar = () => {
                 />
                 <input
                   type="text"
-                  placeholder="Buscar produtos..."
+                  placeholder="O que procura?"
                   className={`bg-transparent border-none outline-none text-sm w-full placeholder-gray-400 font-medium ${isScrolled ? "text-black" : "text-white/90 focus:text-black"}`}
                   value={searchQuery}
                   onChange={(e) => {
@@ -230,7 +230,7 @@ const PremiumNavbar = () => {
                 <input
                   ref={searchInputRef}
                   type="text"
-                  placeholder="Buscar..."
+                  placeholder="O que procura?"
                   className="w-full bg-gray-100 text-black rounded-lg py-3 pl-10 pr-4 outline-none text-sm font-medium"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}

@@ -229,7 +229,7 @@ const BestSellersSection = () => {
             onClick={() => navigate("/produtos")} // Assuming /produtos exists or will exist
             className="text-white/50 text-xs uppercase tracking-[0.2em] hover:text-gold transition-colors border-b border-white/20 hover:border-gold pb-1 self-start md:self-auto"
           >
-            Ver Todos →
+            Ver Tudo →
           </button>
         </div>
 
