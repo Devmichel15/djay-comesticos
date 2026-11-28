@@ -157,6 +157,11 @@ export class DataService {
           user_id: userId,
           items: JSON.stringify([]),
         },
+        [
+          Permission.read(`user:${userId}`),
+          Permission.update(`user:${userId}`),
+          Permission.delete(`user:${userId}`),
+        ],
       );
     } catch (error) {
       console.error("Appwrite service :: createCart :: error", error);
