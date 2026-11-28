@@ -8,6 +8,7 @@ import React, {
 } from "react";
 import { useAuth } from "./AuthContext";
 import dataService from "../appwrite/appwrite.database";
+import { parsePrice } from "../utils/formatPrice";
 
 const CartContext = createContext();
 
@@ -278,15 +279,7 @@ export const CartProvider = ({ children }) => {
       // `BestSellersSection` calls `addToCart` with `product`.
       // I need to ensure `product` object passed to `addToCart` has standard fields.
 
-      // Let's keep the existing logic compatible if possible.
-      // If `item.price` is number, replace will fail.
-      const val = item.price || item.preco || 0;
-      let numericPrice = 0;
-      if (typeof val === "number") {
-        numericPrice = val;
-      } else if (typeof val === "string") {
-        numericPrice = parseFloat(val.replace(/[^\d]/g, "") || 0);
-      }
+      const numericPrice = parsePrice(item.price ?? item.preco) ?? 0;
 
       return total + numericPrice * (item.quantity || 1);
     }, 0);

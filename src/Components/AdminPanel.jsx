@@ -15,6 +15,7 @@ import {
   Home,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { formatPrice } from "../utils/formatPrice";
 
 export default function AdminPanel() {
   const {
@@ -397,7 +398,7 @@ export default function AdminPanel() {
                     </h4>
                     <p className="text-white/50 text-xs mb-3">{p.category}</p>
                     <div className="flex items-center justify-between">
-                      <span className="text-gold font-bold">{p.price} kz</span>
+                      <span className="text-gold font-bold">{formatPrice(p.price)}</span>
                       <span
                         className={`text-xs font-mono px-2 py-1 rounded ${
                           p.stock < 5

@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import PremiumNavbar from "../Components/PremiumNavbar";
 import { ShoppingCart } from "lucide-react";
 import { useCart } from "../context/CartContext";
+import { formatPrice } from "../utils/formatPrice";
 
 const Products = () => {
   const { products, fetchAllProducts, loading, error } = useAppwrite();
@@ -115,10 +116,7 @@ const Products = () => {
                     </h3>
                   </Link>
                   <p className="text-gold font-mono mt-1">
-                    {Number(product.price).toLocaleString("pt-AO", {
-                      style: "currency",
-                      currency: "AOA",
-                    })}
+                    {formatPrice(product.price)}
                   </p>
                 </div>
               </motion.div>

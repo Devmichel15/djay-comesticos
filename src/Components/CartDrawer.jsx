@@ -5,6 +5,7 @@ import { useCart } from "../context/CartContext";
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import { formatPrice } from "../utils/formatPrice";
 
 const CartDrawer = () => {
   const {
@@ -21,10 +22,7 @@ const CartDrawer = () => {
   const navigate = useNavigate();
 
   const total = getTotalPrice();
-  const formatted = new Intl.NumberFormat("pt-AO", {
-    style: "currency",
-    currency: "AOA",
-  }).format(total);
+  const formatted = formatPrice(total);
 
   const handleCheckout = () => {
     if (cartItems.length === 0) {
@@ -54,7 +52,7 @@ const CartDrawer = () => {
     message += `*Itens do Pedido:*\n`;
 
     cartItems.forEach((item) => {
-      const itemPrice = item.preco ? item.preco : `${item.price} kz`;
+      const itemPrice = formatPrice(item.preco || item.price);
       message += `▪ ${item.quantity}x ${item.nome || item.name} - ${itemPrice}\n`;
     });
 
@@ -176,7 +174,7 @@ const CartDrawer = () => {
 
                       <div className="flex items-end justify-between mt-2">
                         <p className="font-mono font-bold text-black">
-                          {item.preco || item.price}
+                          {formatPrice(item.preco || item.price)}
                         </p>
 
                         {/* Quantity Controls */}

@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { STORE_STATS } from "../config/store";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -296,15 +297,15 @@ const TransitionSection = () => {
         {/* Stats */}
         <div className="stats-container flex flex-wrap justify-center gap-8 md:gap-16">
           <div className="stat-item text-center">
-            <span className="block text-3xl md:text-4xl font-bold text-gold mb-1">98%</span>
+            <span className="block text-3xl md:text-4xl font-bold text-gold mb-1">{STORE_STATS.satisfaction}</span>
             <span className="text-neutral-400 text-xs font-mono uppercase tracking-wider">Satisfação</span>
           </div>
           <div className="stat-item text-center">
-            <span className="block text-3xl md:text-4xl font-bold text-white mb-1">50+</span>
+            <span className="block text-3xl md:text-4xl font-bold text-white mb-1">{STORE_STATS.products}</span>
             <span className="text-neutral-400 text-xs font-mono uppercase tracking-wider">Os Seus Produtos</span>
           </div>
           <div className="stat-item text-center">
-            <span className="block text-3xl md:text-4xl font-bold text-gold mb-1">10K+</span>
+            <span className="block text-3xl md:text-4xl font-bold text-gold mb-1">{STORE_STATS.customers}</span>
             <span className="text-neutral-400 text-xs font-mono uppercase tracking-wider">Os Seus Clientes</span>
           </div>
         </div>

@@ -14,6 +14,7 @@ import { useAuth } from "../context/AuthContext";
 import { toast } from "react-toastify";
 import dataService from "../appwrite/appwrite.database";
 import PremiumNavbar from "./PremiumNavbar"; // Assuming we want navbar here too? Or App layout handles it?
+import { formatPrice } from "../utils/formatPrice";
 // App.jsx has Navbar inside Home, but ProductPage is standalone. Ideally it should have a Navbar.
 // The previous file didn't seem to import it, but let's check imports.
 // Previous file: import PremiumNavbar was NOT there.
@@ -152,13 +153,6 @@ const ProductPage = () => {
       content: [productDescription], // Wrap in array to match map
     },
   ];
-
-  const formatPrice = (val) => {
-    return Number(val).toLocaleString("pt-AO", {
-      style: "currency",
-      currency: "AOA",
-    });
-  };
 
   return (
     <div className="min-h-screen bg-white flex flex-col">

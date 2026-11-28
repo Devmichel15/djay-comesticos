@@ -5,6 +5,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useCart } from "../context/CartContext";
 import { useAppwrite } from "../hooks/useAppwrite";
+import { formatPrice } from "../utils/formatPrice";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -68,13 +69,11 @@ const ProductCard = ({
         <div className="flex items-center gap-3 mb-5">
           {product.oldPrice && (
             <span className="text-xs text-white/60 line-through">
-              {product.oldPrice}
+              {formatPrice(product.oldPrice)}
             </span>
           )}
           <span className="text-lg font-semibold text-white">
-            {typeof product.price === "number"
-              ? `${product.price.toLocaleString()} kz`
-              : product.price}
+            {formatPrice(product.price)}
           </span>
         </div>
 
