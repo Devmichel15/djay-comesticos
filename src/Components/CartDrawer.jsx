@@ -48,7 +48,7 @@ const CartDrawer = () => {
     const userName = user.displayName || user.name || "Cliente";
     const userEmail = user.email || "Sem email";
 
-    let message = `*Novo Pedido - Djay Cosmetics*\n\n`;
+    let message = `*Novo Pedido - Djay Maison*\n\n`;
     message += `*Cliente:* ${userName}\n`;
     message += `*Email:* ${userEmail}\n\n`;
     message += `*Itens do Pedido:*\n`;
