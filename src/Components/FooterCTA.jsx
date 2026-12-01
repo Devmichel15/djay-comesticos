@@ -330,7 +330,9 @@ const FooterCTA = () => {
             </p>
             <div className="flex space-x-4">
               <a
-                href="#"
+                href="https://www.instagram.com/djay_maison_de_beaute_"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="social-icon w-10 h-10 flex items-center justify-center border border-white/10 hover:border-gold hover:text-gold hover:bg-gold/10 transition-all duration-300 relative group"
               >
                 <Instagram className="w-4 h-4 group-hover:scale-110 transition-transform" />
