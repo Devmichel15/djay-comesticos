@@ -169,11 +169,13 @@ const PremiumNavbar = () => {
           </div>
 
           {/* Right: Actions */}
-          <div className="flex items-center space-x-4 md:space-x-6 z-50">
+          <div className="flex items-center space-x-1.5 sm:space-x-3 md:space-x-5 z-50">
             {/* Mobile Search Toggle */}
             <button
               className="md:hidden text-current p-2"
               onClick={() => setIsSearchOpen(!isSearchOpen)}
+              aria-label="Pesquisar"
+              title="Pesquisar"
             >
               <Search
                 className={`w-6 h-6 ${isScrolled ? "text-black" : "text-white"}`}
@@ -184,56 +186,66 @@ const PremiumNavbar = () => {
             {isAdmin && (
               <Link
                 to="/admin"
-                className={`inline-flex items-center gap-2 rounded-full border px-2.5 py-1.5 text-xs font-mono uppercase tracking-wider transition-colors ${
+                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-xs font-mono uppercase tracking-wider transition-colors ${
                   isScrolled
                     ? "border-gray-200 text-black hover:border-gold hover:text-gold"
                     : "border-white/20 text-white/80 hover:border-gold hover:text-gold"
                 }`}
                 aria-label="Painel de administração"
+                title="Painel de administração"
               >
                 <LayoutDashboard className="w-4 h-4" />
                 <span className="hidden sm:inline">Admin</span>
               </Link>
             )}
 
-            {/* User Profile - hidden for admins (they use the Admin link) */}
+            {/* User / Login - hidden for admins (they use the Admin link) */}
             {!user ? (
               <Link
                 to="/login"
                 state={{ from: location.pathname }}
-                className={`p-2 transition-colors ${isScrolled ? "text-black hover:text-gold" : "text-white/70 hover:text-gold"}`}
-                aria-label="Entrar"
-                title="Entrar"
+                className={`inline-flex items-center gap-1.5 p-2 transition-colors ${isScrolled ? "text-black hover:text-gold" : "text-white/80 hover:text-gold"}`}
+                aria-label="Entrar na conta"
+                title="Entrar na conta"
               >
-                <User className="w-6 h-6" />
+                <User className="w-5 h-5" />
+                <span className="text-xs font-medium">Entrar</span>
               </Link>
             ) : !isAdmin ? (
               <button
                 type="button"
                 onClick={() => navigate("/")}
-                className={`p-2 transition-colors relative group ${isScrolled ? "text-black hover:text-gold" : "text-white/70 hover:text-gold"}`}
-                aria-label="Minha Conta"
-                title="Minha Conta"
+                className={`inline-flex items-center gap-1.5 p-2 transition-colors ${isScrolled ? "text-black hover:text-gold" : "text-white/80 hover:text-gold"}`}
+                aria-label="Minha conta"
+                title="Minha conta"
               >
-                <User className="w-6 h-6" />
-                <span className="absolute -top-1 -right-1 w-2 h-2 bg-gold rounded-full" />
+                <span className="relative">
+                  <User className="w-5 h-5" />
+                  <span className="absolute -top-1 -right-1 w-2 h-2 bg-gold rounded-full" />
+                </span>
+                <span className="text-xs font-medium">Conta</span>
               </button>
             ) : null}
 
             <button
               onClick={() => setIsCartOpen(true)}
-              className={`relative hover:text-gold transition ${isScrolled ? "text-black" : "text-white"}`}
+              className={`inline-flex items-center gap-1.5 p-2 hover:text-gold transition ${isScrolled ? "text-black" : "text-white"}`}
+              aria-label="Abrir carrinho"
+              title="Abrir carrinho"
             >
-              <ShoppingBag className="w-6 h-6" />
-              {cartCount > 0 && (
-                <motion.span
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-gold text-black text-xs flex items-center justify-center font-bold"
-                >
-                  {cartCount}
-                </motion.span>
-              )}
+              <span className="relative">
+                <ShoppingBag className="w-5 h-5" />
+                {cartCount > 0 && (
+                  <motion.span
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    className="absolute -top-2 -right-2 w-4 h-4 rounded-full bg-gold text-black text-[10px] flex items-center justify-center font-bold"
+                  >
+                    {cartCount}
+                  </motion.span>
+                )}
+              </span>
+              <span className="text-xs font-medium">Carrinho</span>
             </button>
           </div>
         </div>
