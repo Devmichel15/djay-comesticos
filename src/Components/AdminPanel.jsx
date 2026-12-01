@@ -517,9 +517,6 @@ export default function AdminPanel() {
                     <option value="Película" className="bg-neutral-900">
                       Película
                     </option>
-                    <option value="Cabelo" className="bg-neutral-900">
-                      Cabelo
-                    </option>
                     <option value="Perfume" className="bg-neutral-900">
                       Perfume
                     </option>

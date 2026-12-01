@@ -1,56 +1,26 @@
 [
-  {
-    "categoria": "Face",
-    "produtos": [
-      { "nome": "Base Líquida Matte", "preco": "7.500 kz", "img": "/product1.png", "copy": "Base líquida de alta cobertura com acabamento matte e longa duração." },
-      { "nome": "Pó Compacto Translúcido", "preco": "5.200 kz", "img": "/product2.png", "copy": "Pó compacto que fixa a maquilhagem e controla a oleosidade." },
-      { "nome": "Corretivo Líquido", "preco": "4.800 kz", "img": "/product3.png", "copy": "Corretivo de alta cobertura para olheiras e imperfeições." },
-      { "nome": "Blush Cremoso", "preco": "3.900 kz", "img": "/product4.png", "copy": "Blush cremoso de longa duração com acabamento natural." },
-      { "nome": "Iluminador Líquido", "preco": "4.500 kz", "img": "/product5.png", "copy": "Iluminador líquido com partículas de brilho sutis." }
-    ]
-  },
-  {
-    "categoria": "Olhos",
-    "produtos": [
-      { "nome": "Paleta de Sombras Nude", "preco": "9.900 kz", "img": "/product6.png", "copy": "Paleta com 12 sombras nude de alta pigmentação." },
-      { "nome": "Delineador Líquido", "preco": "3.200 kz", "img": "/product7.png", "copy": "Delineador líquido à prova d'água de secagem rápida." },
-      { "nome": "Máscara de Pestanas Volume", "preco": "4.100 kz", "img": "/product8.png", "copy": "Máscara que dá volume e alongamento extremo às pestanas." },
-      { "nome": "Sombra Líquida Cintilante", "preco": "3.800 kz", "img": "/product9.png", "copy": "Sombra líquida com brilho intenso e longa duração." },
-      { "nome": "Lápis de Olhos Preto", "preco": "2.500 kz", "img": "/product10.png", "copy": "Lápis de olhos macio e cremoso de cor preta intensa." }
-    ]
-  },
-  {
-    "categoria": "Lábios",
-    "produtos": [
-      { "nome": "Batom Líquido Matte", "preco": "4.500 kz", "img": "/product11.png", "copy": "Batom líquido de longa duração com acabamento matte." },
-      { "nome": "Gloss Transparente", "preco": "3.200 kz", "img": "/product12.png", "copy": "Gloss transparente com brilho espelhado e hidratação." },
-      { "nome": "Batom Hidratante", "preco": "3.800 kz", "img": "/product13.png", "copy": "Batom hidratante com óleos naturais e cor vibrante." },
-      { "nome": "Lip Tint", "preco": "2.900 kz", "img": "/product14.png", "copy": "Tint labial de longa duração com acabamento natural." }
-    ]
-  },
-  {
-    "categoria": "Skincare",
-    "produtos": [
-      { "nome": "Sérum Facial Vitamina C", "preco": "8.500 kz", "img": "/product15.png", "copy": "Sérum antioxidante com vitamina C para pele iluminada." },
-      { "nome": "Hidratante Facial", "preco": "5.900 kz", "img": "/product16.png", "copy": "Creme hidratante leve de rápida absorção para todos os tipos de pele." },
-      { "nome": "Água Micelar", "preco": "3.500 kz", "img": "/product17.png", "copy": "Água micelar que limpa e remove a maquilhagem suavemente." },
-      { "nome": "Esfoliante Facial", "preco": "4.200 kz", "img": "/product18.png", "copy": "Esfoliante suave com partículas naturais para renovação celular." }
-    ]
-  },
-  {
-    "categoria": "Cabelo",
-    "produtos": [
-      { "nome": "Shampoo Profissional", "preco": "4.800 kz", "img": "/product19.png", "copy": "Shampoo profissional para limpeza profunda e revitalização." },
-      { "nome": "Condicionador Reparador", "preco": "5.200 kz", "img": "/product20.png", "copy": "Condicionador com queratina para reparação dos fios." },
-      { "nome": "Máscara Capilar", "preco": "6.900 kz", "img": "/product21.png", "copy": "Máscara capilar nutritiva para cabelos secos e danificados." },
-      { "nome": "Óleo Capilar", "preco": "3.800 kz", "img": "/product22.png", "copy": "Óleo capilar leave-in para brilho e controlo do frizz." }
-    ]
-  },
-  {
-    "categoria": "Acessórios",
-    "produtos": [
-      { "nome": "Kit de Pincéis Profissional", "preco": "12.500 kz", "img": "/product23.png", "copy": "Kit completo com 10 pincéis profissionais para maquilhagem." },
-      { "nome": "Esponja de Maquilhagem", "preco": "2.200 kz", "img": "/product24.png", "copy": "Esponja de maquilhagem reutilizável para aplicação perfeita." }
-    ]
-  }
+  { "id": "0-0", "nome": "Base Líquida Maybelline Super Stay 56 Warm Honey", "categoria": "Face", "preco": "9.900 kz", "img": "/maybelline-super-stay-base-liquida-56-warm-honey.png", "alt": "Base Líquida Maybelline Super Stay 56 Warm Honey", "copy": "Base líquida Maybelline Super Stay, tom 56 Warm Honey, cobertura total", "precoProvisorio": true },
+  { "id": "0-1", "nome": "Paleta de Sombras Morpe", "categoria": "Olhos", "preco": "3.800 kz", "img": "/morpe-paleta-de-sombras.png", "alt": "Paleta de Sombras Morpe", "copy": "Paleta de sombras Morpe, tons quentes, com mini pincel", "precoProvisorio": true },
+  { "id": "0-2", "nome": "Batom Líquido Maybelline SuperStay Matte Ink", "categoria": "Lábios", "preco": "4.200 kz", "img": "/maybelline-superstay-matte-ink-batom-liquido.png", "alt": "Batom Líquido Maybelline SuperStay Matte Ink", "copy": "Batom líquido Maybelline SuperStay Matte Ink, tom laranja", "precoProvisorio": true },
+  { "id": "0-3", "nome": "Blush Compacto Pêssego", "categoria": "Face", "preco": "5.900 kz", "img": "/blush-compacto-pessego.png", "alt": "Blush compacto cor pêssego, com espelho e mini pincel", "copy": "Blush compacto cor pêssego", "precoProvisorio": true },
+  { "id": "0-4", "nome": "Base Hidratante Sephora Best Skin Ever 25N", "categoria": "Face", "preco": "3.800 kz", "img": "/sephora-best-skin-ever-base-hidratante-25n.png", "alt": "Base Hidratante Sephora Best Skin Ever 25N", "copy": "Base hidratante Sephora Best Skin Ever, tom 25N", "precoProvisorio": true },
+  { "id": "1-0", "nome": "Paleta de Sombras Juvia's Place", "categoria": "Olhos", "preco": "3.200 kz", "img": "/juvias-place-paleta-de-sombras.png", "alt": "Paleta de Sombras Juvia's Place", "copy": "Paleta de sombras Juvia's Place", "precoProvisorio": true },
+  { "id": "1-1", "nome": "Batom Líquido NYX Lingerie XXL Rosa", "categoria": "Lábios", "preco": "4.800 kz", "img": "/nyx-lingerie-xxl-batom-liquido-rosa.png", "alt": "Batom Líquido NYX Lingerie XXL Rosa", "copy": "Batom líquido NYX Lingerie XXL, tom rosa", "precoProvisorio": true },
+  { "id": "1-2", "nome": "Tónico Equilibrante Kiko Milano", "categoria": "Skincare", "preco": "2.200 kz", "img": "/kiko-milano-tonico-equilibrante.png", "alt": "Tónico Equilibrante Kiko Milano", "copy": "Tónico equilibrante Kiko Milano", "precoProvisorio": true },
+  { "id": "1-3", "nome": "Base NYX Can't Stop Won't Stop Warm Vanilla 11", "categoria": "Face", "preco": "2.500 kz", "img": "/nyx-cant-stop-wont-stop-base-warm-vanilla-11.png", "alt": "Base NYX Can't Stop Won't Stop Warm Vanilla 11", "copy": "Base NYX Can't Stop Won't Stop, tom Warm Vanilla 11", "precoProvisorio": true },
+  { "id": "1-4", "nome": "Paleta de Sombras Annie's", "categoria": "Olhos", "preco": "2.900 kz", "img": "/annies-paleta-de-sombras.png", "alt": "Paleta de Sombras Annie's", "copy": "Paleta de sombras Annie's, branco com flores, verdes e terrosos, com pincel", "precoProvisorio": true },
+  { "id": "2-0", "nome": "Água Micelar Garnier", "categoria": "Skincare", "preco": "3.800 kz", "img": "/garnier-agua-micelar.png", "alt": "Água Micelar Garnier", "copy": "Água micelar Garnier", "precoProvisorio": true },
+  { "id": "2-1", "nome": "Base Líquida Maybelline Super Stay 61 Cacao", "categoria": "Face", "preco": "4.100 kz", "img": "/maybelline-super-stay-base-liquida-61-cacao.png", "alt": "Base Líquida Maybelline Super Stay 61 Cacao", "copy": "Base líquida Maybelline Super Stay, tom 61 Cacao, cobertura total", "precoProvisorio": true },
+  { "id": "2-2", "nome": "Paleta de Sombras Tons Castanhos", "categoria": "Olhos", "preco": "8.500 kz", "img": "/paleta-de-sombras-tons-castanhos.png", "alt": "Paleta de sombras em tons castanhos, com espelho e aplicador", "copy": "Paleta de sombras, tons castanhos", "precoProvisorio": true },
+  { "id": "2-3", "nome": "Água Micelar Nivea", "categoria": "Skincare", "preco": "12.500 kz", "img": "/nivea-agua-micelar.png", "alt": "Água Micelar Nivea", "copy": "Água micelar Nivea", "precoProvisorio": true },
+  { "id": "3-0", "nome": "Base Líquida Maybelline Super Stay 60 Caramel", "categoria": "Face", "preco": "3.200 kz", "img": "/maybelline-super-stay-base-liquida-60-caramel.png", "alt": "Base Líquida Maybelline Super Stay 60 Caramel", "copy": "Base líquida Maybelline Super Stay, tom 60 Caramel, cobertura total", "precoProvisorio": true },
+  { "id": "3-1", "nome": "Paleta de Sombras Tons Terrosos e Verdes", "categoria": "Olhos", "preco": "4.500 kz", "img": "/paleta-de-sombras-tons-terrosos-e-verdes.png", "alt": "Paleta de sombras com tons terrosos e verdes, com espelho e aplicador", "copy": "Paleta de sombras, tons terrosos e verdes", "precoProvisorio": true },
+  { "id": "3-2", "nome": "Água Termal Soft 400 ml", "categoria": "Skincare", "preco": "6.900 kz", "img": "/soft-agua-termal-400ml.png", "alt": "Água Termal Soft 400 ml", "copy": "Água termal Soft, 400 ml", "precoProvisorio": true },
+  { "id": "3-3", "nome": "Blush Compacto com Pincel", "categoria": "Face", "preco": "3.500 kz", "img": "/blush-compacto-estampado-com-pincel.png", "alt": "Blush compacto cor coral numa caixa com estampado colorido, com pincel", "copy": "Blush compacto cor coral, caixa estampada, com pincel", "precoProvisorio": true },
+  { "id": "4-0", "nome": "Água Termal Avène Eau Thermale 50 ml", "categoria": "Skincare", "preco": "5.200 kz", "img": "/avene-eau-thermale-agua-termal-50ml.png", "alt": "Água Termal Avène Eau Thermale 50 ml", "copy": "Água termal Avène Eau Thermale, 50 ml", "precoProvisorio": true },
+  { "id": "4-1", "nome": "Spray Fixador L'Oréal Infallible 75 ml", "categoria": "Face", "preco": "4.800 kz", "img": "/loreal-infallible-spray-fixador-75ml.png", "alt": "Spray Fixador L'Oréal Infallible 75 ml", "copy": "Spray fixador L'Oréal Infallible Pro-Spray & Set, 75 ml", "precoProvisorio": true },
+  { "id": "4-2", "nome": "Spray Fixador Revolution 150 ml", "categoria": "Face", "preco": "4.500 kz", "img": "/revolution-setting-spray-150ml.png", "alt": "Spray Fixador Revolution 150 ml", "copy": "Spray fixador Revolution, 150 ml", "precoProvisorio": true },
+  { "id": "4-3", "nome": "Spray Fixador Kryolan 75 ml", "categoria": "Face", "preco": "7.500 kz", "img": "/kryolan-fixing-spray-75ml.png", "alt": "Spray Fixador Kryolan 75 ml", "copy": "Spray fixador Kryolan Fixing Spray, 75 ml", "precoProvisorio": true },
+  { "id": "5-0", "nome": "Spray Fixador L'Oréal Infallible 150 ml", "categoria": "Face", "preco": "3.900 kz", "img": "/loreal-infallible-spray-fixador-150ml.png", "alt": "Spray Fixador L'Oréal Infallible 150 ml", "copy": "Spray fixador L'Oréal Infallible Pro-Spray & Set, 150 ml", "precoProvisorio": true },
+  { "id": "5-1", "nome": "Spray Fixador Kryolan 300 ml", "categoria": "Face", "preco": "5.200 kz", "img": "/kryolan-fixing-spray-300ml.png", "alt": "Spray Fixador Kryolan 300 ml", "copy": "Spray fixador Kryolan Fixing Spray, 300 ml", "precoProvisorio": true }
 ]

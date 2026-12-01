@@ -5,7 +5,24 @@ const ENDPOINT =
 const PROJECT_ID =
   process.env.VITE_APPWRITE_PROJECT_ID || "698b69a10008468221b4";
 const BUCKET_ID = process.env.VITE_APPWRITE_ID_BUCKET || "698e0c34002249a22585";
-const API_KEY = process.env.VITE_APPWRITE_API_KEY;
+const API_KEY =
+  process.env.VITE_API_KEY_ADMIN || process.env.VITE_APPWRITE_API_KEY;
+
+const ALLOWED_IMAGE_EXTENSIONS = [
+  "png",
+  "jpg",
+  "jpeg",
+  "webp",
+  "gif",
+  "avif",
+  "svg",
+  "heic",
+  "heif",
+  "bmp",
+  "tif",
+  "tiff",
+  "jfif",
+];
 
 if (!API_KEY) {
   console.error(
@@ -73,8 +90,8 @@ async function provisionStorage() {
       fileSecurity:
         current.fileSecurity !== undefined ? current.fileSecurity : false,
       enabled: true,
-      maximumFileSize: current.maximumFileSize || 30000000,
-      allowedFileExtensions: current.allowedFileExtensions || [],
+      maximumFileSize: Math.max(current.maximumFileSize || 0, 15000000),
+      allowedFileExtensions: ALLOWED_IMAGE_EXTENSIONS,
       compression: current.compression || "none",
       encryption: current.encryption || true,
       antivirus: current.antivirus || false,

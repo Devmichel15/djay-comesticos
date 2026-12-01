@@ -29,8 +29,6 @@ export const CATEGORY_LABELS = {
   Skin: "Película",
   Skincare: "Película",
   Pele: "Película",
-  Cabelo: "Cabelo",
-  Acessórios: "Acessórios",
   Maquiagem: "Maquiagem",
   Perfume: "Perfume",
   Todos: "Todos",

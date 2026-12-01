@@ -85,6 +85,7 @@ const ProductPage = () => {
   // Derived fields from Appwrite structure
   // Migration mapped: nome->name, categoria->category, preco->price, img->image_url, copy->description
   const productName = product.name;
+  const productAlt = product.alt ?? product.name;
   const productCategory = product.category;
   const productPrice = product.price;
   const productImage = product.image_url || product.imageUrl; // Fallback
@@ -203,7 +204,7 @@ const ProductPage = () => {
                 {/* Applied requested CSS principles via Tailwind + Style */}
                 <img
                   src={productImage}
-                  alt={productName}
+                  alt={productAlt}
                   className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105"
                 />
               </div>

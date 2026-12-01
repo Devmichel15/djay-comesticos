@@ -8,34 +8,37 @@ import produtosData from "../produtos.json";
  * @param {string} query - The search term
  * @returns {Array} - Array of matching products with their generated IDs
  */
+const allProducts = Array.isArray(produtosData)
+  ? produtosData.flatMap((entry, entryIndex) =>
+      Array.isArray(entry.produtos)
+        ? entry.produtos.map((produto, prodIndex) => ({
+            ...produto,
+            categoria: entry.categoria,
+            id: produto.id || `${entryIndex}-${prodIndex}`,
+          }))
+        : [
+            {
+              ...entry,
+              categoria: entry.categoria,
+              id: entry.id || String(entryIndex),
+            },
+          ],
+    )
+  : [];
+
 export const searchProducts = (query) => {
   if (!query || query.length < 2) return [];
 
   const lowerQuery = query.toLowerCase();
-  const results = [];
 
-  produtosData.forEach((categoria, catIdx) => {
-    // Check if category matches
-    const catMatch = categoria.categoria.toLowerCase().includes(lowerQuery);
-
-    if (categoria.produtos) {
-      categoria.produtos.forEach((produto, prodIdx) => {
-        // Check if product name matches
-        const nameMatch = produto.nome.toLowerCase().includes(lowerQuery);
-
-        if (catMatch || nameMatch) {
-          results.push({
-            ...produto,
-            categoria: categoria.categoria,
-            // Generate a consistent ID for routing
-            id: `${catIdx}-${prodIdx}`,
-            // Also include the CartContext ID format for context
-            cartId: `${categoria.categoria}-${produto.nome}`,
-          });
-        }
-      });
-    }
-  });
-
-  return results;
+  return allProducts
+    .filter(
+      (produto) =>
+        produto.categoria.toLowerCase().includes(lowerQuery) ||
+        produto.nome.toLowerCase().includes(lowerQuery),
+    )
+    .map((produto) => ({
+      ...produto,
+      cartId: `${produto.categoria}-${produto.nome}`,
+    }));
 };

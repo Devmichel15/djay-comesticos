@@ -1,4 +1,3 @@
-import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Plus, Minus, Trash2, ShoppingBag } from "lucide-react";
 import { useCart } from "../context/CartContext";
@@ -147,7 +146,7 @@ const CartDrawer = () => {
                       {item.imageUrl || item.img ? (
                         <img
                           src={item.imageUrl || item.img}
-                          alt={item.nome || item.name}
+                          alt={(item.alt ?? item.nome) || item.name}
                           className="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform duration-500"
                         />
                       ) : (

@@ -1,7 +1,7 @@
 ﻿import React, { useState, useEffect, useRef } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { ShoppingBag, Search, X, User } from "lucide-react";
+import { ShoppingBag, Search, X, User, LayoutDashboard } from "lucide-react";
 import { useCart } from "../context/CartContext";
 import { useAuth } from "../context/AuthContext";
 import { searchProducts } from "../utils/searchUtils";
@@ -16,6 +16,7 @@ const PremiumNavbar = () => {
   const { user, isAdmin } = useAuth();
   const cartCount = getTotalItems();
   const navigate = useNavigate();
+  const location = useLocation();
   const searchInputRef = useRef(null);
 
   useEffect(() => {
@@ -131,7 +132,7 @@ const PremiumNavbar = () => {
                               {product.img ? (
                                 <img
                                   src={product.img}
-                                  alt={product.nome}
+                                  alt={product.alt ?? product.nome}
                                   className="w-full h-full object-cover"
                                 />
                               ) : (
@@ -179,27 +180,45 @@ const PremiumNavbar = () => {
               />
             </button>
 
-            {/* User Profile - Standardized between Mobile & Desktop */}
-            <button
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                if (!user) {
-                  navigate("/login");
-                } else if (isAdmin) {
-                  navigate("/admin");
-                } else {
-                  navigate("/"); // Or profile if it existed
-                }
-              }}
-              className={`p-2 transition-colors relative group ${isScrolled ? "text-black hover:text-gold" : "text-white/70 hover:text-gold"}`}
-              aria-label="Minha Conta"
-            >
-              <User className="w-6 h-6" />
-              {user && (
+            {/* Admin Link */}
+            {isAdmin && (
+              <Link
+                to="/admin"
+                className={`inline-flex items-center gap-2 rounded-full border px-2.5 py-1.5 text-xs font-mono uppercase tracking-wider transition-colors ${
+                  isScrolled
+                    ? "border-gray-200 text-black hover:border-gold hover:text-gold"
+                    : "border-white/20 text-white/80 hover:border-gold hover:text-gold"
+                }`}
+                aria-label="Painel de administração"
+              >
+                <LayoutDashboard className="w-4 h-4" />
+                <span className="hidden sm:inline">Admin</span>
+              </Link>
+            )}
+
+            {/* User Profile - hidden for admins (they use the Admin link) */}
+            {!user ? (
+              <Link
+                to="/login"
+                state={{ from: location.pathname }}
+                className={`p-2 transition-colors ${isScrolled ? "text-black hover:text-gold" : "text-white/70 hover:text-gold"}`}
+                aria-label="Entrar"
+                title="Entrar"
+              >
+                <User className="w-6 h-6" />
+              </Link>
+            ) : !isAdmin ? (
+              <button
+                type="button"
+                onClick={() => navigate("/")}
+                className={`p-2 transition-colors relative group ${isScrolled ? "text-black hover:text-gold" : "text-white/70 hover:text-gold"}`}
+                aria-label="Minha Conta"
+                title="Minha Conta"
+              >
+                <User className="w-6 h-6" />
                 <span className="absolute -top-1 -right-1 w-2 h-2 bg-gold rounded-full" />
-              )}
-            </button>
+              </button>
+            ) : null}
 
             <button
               onClick={() => setIsCartOpen(true)}
@@ -266,7 +285,7 @@ const PremiumNavbar = () => {
                             {product.img ? (
                               <img
                                 src={product.img}
-                                alt={product.nome}
+                                alt={product.alt ?? product.nome}
                                 className="w-full h-full object-cover"
                               />
                             ) : null}

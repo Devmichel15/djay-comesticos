@@ -31,3 +31,7 @@ yarn-error.log*
 # Sistema Operacional
 DS_Store
 Thumbs.db
+
+# Folhas de contacto e script de geração (não versionar)
+contact-sheets/
+make_sheets.py

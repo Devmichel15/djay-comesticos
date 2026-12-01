@@ -83,9 +83,9 @@ async function productExists(name) {
 
 async function uploadImage(imagePath) {
   try {
-    // Image path in JSON is like "/public/product1.png"
+    // Image path in JSON is like "/maybelline-super-stay-base-liquida-56-warm-honey.png"
     // We need to resolve it relative to CWD.
-    // If script is in root, "public/product1.png" should work if folder is "public".
+    // If script is in root, "public/maybelline-super-stay-base-liquida-56-warm-honey.png" should work if folder is "public".
     // Remove leading slash if present
     const cleanPath = imagePath.startsWith("/")
       ? imagePath.slice(1)
